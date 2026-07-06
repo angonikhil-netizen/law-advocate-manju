@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block title %}Home - Legal Drafting{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div>
+        <p class="eyebrow">Advocate drafting workspace</p>
+        <h1>Professional legal templates for petitions, notices, affidavits, agreements, and more.</h1>
+        <p class="hero-copy">Choose a template, insert your matter details, generate a clean draft, save it, and print it whenever needed.</p>
+        <div class="hero-actions">
+            <a class="btn btn-primary" href="#templates">Browse Templates</a>
+            {% if user %}
+            <a class="btn btn-secondary" href="{{ url_for('saved_documents') }}">View Saved Drafts</a>
+            {% else %}
+            <a class="btn btn-secondary" href="{{ url_for('register') }}">Create Advocate Account</a>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<section class="section-block">
+    <div class="contact-card">
+        <h2>Contact</h2>
+        <p>For assistance or inquiries, you can reach us at:</p>
+        <a class="contact-email" href="mailto:angonikhil@gmail.com">angonikhil@gmail.com</a>
+    </div>
+</section>
+
+<section id="templates" class="section-block">
+    <div class="section-head">
+        <h2>Available Templates</h2>
+        <p>Each draft is arranged in a professional order with sections for factual details, relief sought, and signing blocks.</p>
+    </div>
+
+    <div class="template-grid">
+        {% for template in templates %}
+        <article class="card">
+            <div class="card-top">
+                <p class="chip">{{ template.category }}</p>
+                <h3>{{ template.title }}</h3>
+            </div>
+            <p>{{ template.description }}</p>
+            <a class="btn btn-link" href="{{ url_for('template_detail', slug=template.slug) }}">Use this template</a>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

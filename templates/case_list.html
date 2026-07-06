@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block title %}Client Cases{% endblock %}
+
+{% block content %}
+<section class="section-block">
+  <div class="section-head">
+    <h2>Client Cases</h2>
+    <p>Organize matters by client and case number for faster drafting.</p>
+  </div>
+
+  <div class="hero-actions">
+    <a class="btn btn-primary" href="{{ url_for('manage_case') }}">Add New Case</a>
+  </div>
+
+  {% if cases %}
+  <div class="saved-list">
+    {% for case in cases %}
+    <article class="card">
+      <h3>{{ case.case_title }}</h3>
+      <p><strong>Client:</strong> {{ case.client_name }}</p>
+      <p><strong>Case No:</strong> {{ case.case_number }}</p>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty-state-card">
+    <p>No client cases added yet.</p>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

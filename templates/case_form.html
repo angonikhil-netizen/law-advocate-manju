@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block title %}Add Case{% endblock %}
+
+{% block content %}
+<section class="section-block auth-card">
+  <h2>Add Client Case</h2>
+  <form method="post" class="editor-form">
+    <label>Client Name
+      <input type="text" name="client_name" required>
+    </label>
+    <label>Case Title
+      <input type="text" name="case_title" required>
+    </label>
+    <label>Case Number
+      <input type="text" name="case_number" required>
+    </label>
+    <button class="btn btn-primary" type="submit">Save Case</button>
+  </form>
+</section>
+{% endblock %}

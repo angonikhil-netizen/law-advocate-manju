@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block title %}Login{% endblock %}
+
+{% block content %}
+<section class="section-block auth-card">
+  <h2>Advocate Login</h2>
+  <form method="post" class="editor-form">
+    <label>Username
+      <input type="text" name="username" required>
+    </label>
+    <label>Password
+      <input type="password" name="password" required>
+    </label>
+    <button class="btn btn-primary" type="submit">Login</button>
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block title %}Saved Drafts{% endblock %}
+
+{% block content %}
+<section class="section-block">
+    <div class="section-head">
+        <h2>Saved Drafts</h2>
+        <p>Access previously saved legal drafts and continue editing them.</p>
+    </div>
+
+    <form method="get" class="editor-form" style="max-width: 480px; margin-bottom: 16px;">
+        <label>Search Drafts
+            <input type="text" name="search" value="{{ search or '' }}" placeholder="Search by title, content, or template">
+        </label>
+        <button class="btn btn-primary" type="submit">Search</button>
+    </form>
+
+    {% if documents %}
+    <div class="saved-list">
+        {% for document in documents %}
+        <article class="card saved-card">
+            <div class="card-top">
+                <p class="chip">{{ document.slug }}</p>
+                <h3>{{ document.title }}</h3>
+            </div>
+            <p class="muted">Saved on {{ document.created_at }}</p>
+            <div class="button-row">
+                <a class="btn btn-link" href="{{ url_for('template_detail', slug=document.slug, saved_id=document.id) }}">Open draft</a>
+                <a class="btn btn-secondary" href="{{ url_for('export_pdf', document_id=document.id) }}">Export PDF</a>
+            </div>
+            <div class="button-row">
+                <form method="post" action="{{ url_for('duplicate_draft', document_id=document.id) }}" style="display:inline;">
+                    <button class="btn btn-secondary" type="submit">Duplicate</button>
+                </form>
+                <form method="post" action="{{ url_for('delete_draft', document_id=document.id) }}" style="display:inline;">
+                    <button class="btn btn-link" type="submit">Delete</button>
+                </form>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state-card">
+        <p>No drafts have been saved yet.</p>
+    </div>
+    {% endif %}
+</section>
+{% endblock %}

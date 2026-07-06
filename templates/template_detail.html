@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ template.title }}{% endblock %}
+
+{% block content %}
+<section class="section-block">
+    <div class="section-head">
+        <h2>{{ template.title }}</h2>
+        <p>{{ template.description }}</p>
+    </div>
+
+    <div class="two-column">
+        <form method="post" class="editor-form">
+            <input type="hidden" name="action" value="preview">
+            <label>
+                Draft Title
+                <input type="text" name="document_title" value="{{ values.get('document_title', template.title) }}" placeholder="Enter a title for this draft">
+            </label>
+
+            {% for field in template.fields %}
+            <label>
+                {{ field.label }}
+                {% if field.type == 'textarea' %}
+                <textarea name="{{ field.name }}" rows="{{ field.rows or 4 }}" placeholder="{{ field.placeholder }}">{{ values.get(field.name, '') }}</textarea>
+                {% else %}
+                <input type="text" name="{{ field.name }}" value="{{ values.get(field.name, '') }}" placeholder="{{ field.placeholder }}">
+                {% endif %}
+            </label>
+            {% endfor %}
+
+            <div class="button-row">
+                <button type="submit" class="btn btn-primary">Generate Draft</button>
+                <button type="submit" name="action" value="save" class="btn btn-secondary">Save Draft</button>
+            </div>
+        </form>
+
+        <div class="preview-card">
+            <div class="preview-toolbar">
+                <h3>Preview</h3>
+                <button class="btn btn-link" onclick="window.print()">Print</button>
+            </div>
+            <div class="document-preview">
+                {% if preview_content %}
+                    <pre>{{ preview_content }}</pre>
+                {% else %}
+                    <p class="empty-state">Fill the form and generate a draft to preview it here.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

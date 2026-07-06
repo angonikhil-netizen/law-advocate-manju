@@ -1,0 +1,9 @@
+venv/
+__pycache__/
+*.pyc
+*.sqlite3
+legal_docs.db
+.env
+.vscode/
+node_modules/
+*.log

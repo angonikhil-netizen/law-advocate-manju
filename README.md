@@ -58,3 +58,16 @@ Mapping a custom domain
 Temporary public link (while developing)
 - Use `ngrok http 5000` for a quick public URL.
 - To remove ngrok's interstitial, proxy the ngrok URL through a Cloudflare Worker that sets `ngrok-skip-browser-warning: 1`.
+
+Streamlit interface (optional)
+- The project includes a Streamlit app for authors who prefer a quick local GUI.
+- Install dependencies and run:
+```bash
+# install deps (if not already)
+pip install -r requirements.txt
+
+# run Streamlit UI
+streamlit run streamlit_app.py
+```
+
+The Streamlit app lets you choose a template, fill fields, preview, and download the draft as TXT or PDF.
